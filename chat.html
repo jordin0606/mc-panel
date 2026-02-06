@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#0f172a;color:white;font-family:Arial">
+
+<h2>💬 Chat Kayıtları</h2>
+<div id="chat"></div>
+
+<script>
+fetch("data/chat.json")
+.then(r=>r.json())
+.then(d=>{
+  let h="";
+  d.forEach(c=>{
+    h+=`<p>[${c.time}] <b>${c.name}</b>: ${c.msg}</p>`;
+  });
+  chat.innerHTML=h;
+});
+</script>
+
+</body>
+</html>

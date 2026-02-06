@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#0f172a;color:white;font-family:Arial">
+
+<h2>⏱ Playtime</h2>
+<div id="liste"></div>
+
+<script>
+fetch("data/playtime.json")
+.then(r=>r.json())
+.then(d=>{
+  let h="";
+  d.forEach(p=>{
+    h+=`<p>${p.name} - ${p.time}</p>`;
+  });
+  liste.innerHTML=h;
+});
+</script>
+
+</body>
+</html>

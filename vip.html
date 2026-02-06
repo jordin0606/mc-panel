@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#0f172a;color:white;font-family:Arial">
+
+<h2>⭐ VIP / Yetkiler</h2>
+<div id="vip"></div>
+
+<script>
+fetch("data/vip.json")
+.then(r=>r.json())
+.then(d=>{
+  let h="";
+  d.forEach(v=>{
+    h+=`<p>${v.name} - ${v.rank} (Bitiş: ${v.end})</p>`;
+  });
+  vip.innerHTML=h;
+});
+</script>
+
+</body>
+</html>

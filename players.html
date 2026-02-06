@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr">
+<body style="background:#0f172a;color:white;font-family:Arial">
+
+<h2>🟢 Oyuncular</h2>
+<div id="liste">Yükleniyor...</div>
+
+<script>
+fetch("data/players.json")
+.then(r => r.json())
+.then(players => {
+  let html = "";
+  players.forEach(p => {
+    html += `<p>${p.name} - ${p.online ? "🟢 Online" : "🔴 Offline"}</p>`;
+  });
+  liste.innerHTML = html;
+});
+</script>
+
+</body>
+</html>
+
